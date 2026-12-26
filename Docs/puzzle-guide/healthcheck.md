@@ -39,7 +39,7 @@ for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_
 
 1. 確認 `requires` 已完成，`constraints` 目前成立。
 2. 依 `completion.entry` 觸發。`INTERACT` 以實際或模擬互動觸發，不直接呼叫 `completion.function`。`SET_VAR` 只能改 PIE 世界的物件，不可改編輯器世界或 Class 預設值。
-3. 等待動畫或運鏡結束後再讀取狀態。以有上限的輪詢等待，逾時記為 `FAIL`。
+3. 等待動畫或運鏡結束後再讀取狀態。`BP_S0005`、`BP_S9008`、`BP_S9009` 的運鏡與轉場，以各自 `FilmComponent.bFilmActive` 變為 `false` 為結束。以有上限的輪詢等待，逾時記為 `FAIL`。
 4. 比對 `expected`、`consumes`、`produces`。
 5. 讀取該步驟期間新增的 log。
 6. 記錄結果，再進入下一步。

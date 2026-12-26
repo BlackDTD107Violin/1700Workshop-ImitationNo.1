@@ -490,9 +490,9 @@ uses: [SLIDE_DOOR_A, SLIDE_DOOR_B]
 completion:
   blueprint: /Game/Project/BluePrints/InteractOBJ/BP_S0005
   function: Check Glass All Inserted（由左右槽位的 RefreshInsertedGLASS 呼叫）
-  condition: bGlassLIsSet && bGlassRIsSet → ShowNextTutorialStep（CurrentStep 變為 19，觸發 EndTutor）＋ Film_GoalDoorOpen
+  condition: bGlassLIsSet && bGlassRIsSet → ShowNextTutorialStep（CurrentStep 變為 19，觸發 EndTutor）＋ FilmComponent 轉場，結束時 FilmFinished → Open Door Directly
   entry: CALL
-expected: 大門開啟，可進入正式階段
+expected: 教學結束並進入黑幕轉場，全黑時大門全開；畫面亮起後玩家離開鎖定視角、恢復自由移動，可進入正式階段
 consumes: [SLIDE_DOOR_A, SLIDE_DOOR_B]
 input_check: MANUAL
 input: 左鍵鎖定視角；從道具欄拖曳玻片到左右槽位
@@ -500,6 +500,12 @@ status: VERIFIED
 ```
 
 Timer = `None`。進入此步驟時解鎖 `S0005`。兩片玻片嵌入後被設為 `bCanTake = false`，無法取回。
+
+轉場由 `BP_S0005.FilmComponent`（`AC_FilmComponent`）處理（PIE，2026-12-26）：
+
+- 開門運鏡尚未製作，目前 `BP_S0005.DoorOpenFilm` 為空，只做黑幕轉場。填入運鏡資產後會改為播放運鏡，可跳過。`Film_GoalDoorOpen` 保留給運鏡使用，暫代期間不會呼叫。
+- 轉場開始時，`BP_TutorialManager.RemoveIMCfromFirstPerson` 會移除教學期間加入的 `IMC_Tutorial*`。
+- `BP_GameHintManager` 的提示計時不在此時啟動；玩家走進正式階段時才啟動，大門也在此時關上。
 
 強制對應：`SLIDE_DOOR_A` → 左門、`SLIDE_DOOR_B` → 右門（開發人員確認）。錯放的情形見 `healthcheck.md` NEG-10。
 
@@ -637,7 +643,7 @@ consumes: [CANDLE]
 status: VERIFIED
 ```
 
-`CANDLE` 為 `K` 類，正確使用後消耗。
+`CANDLE` 為 `K` 類，正確使用後消耗。點燃後會播放運鏡，可跳過（PIE，2026-12-26）。
 
 ### MAIN-07 提取隕石玻片
 
@@ -659,7 +665,7 @@ produces: [SLIDE_METEORITE]
 status: VERIFIED
 ```
 
-提取運鏡可跳過。原物件為 `E` 類，提取後不消耗，但會留在平台上，要先拿回道具欄，才能放下一個物件；MAIN-08、09、15 相同（PIE，2026-12-25）。
+提取運鏡可跳過；播放與跳過由 `BP_S9008.FilmComponent`（`AC_FilmComponent`）處理。原物件為 `E` 類，提取後不消耗，但會留在平台上，要先拿回道具欄，才能放下一個物件；MAIN-08、09、15 相同（PIE，2026-12-25）。
 
 ### MAIN-08 提取煤炭玻片
 
@@ -1177,11 +1183,11 @@ completion:
   function: Check_CreateFinalItemRequest（通關畫面由 BP_S1004.StageCompleteTA 觸發）
   condition: bFinalItemIsCreate = true，且 WBP_Stage1Clear 顯示
   entry: INTERACT
-expected: 驗證成功，產出最終物件；運鏡（約 41 秒）結束後出口雙門自動開啟，走過出口即顯示「關卡完成」畫面（WBP_Stage1Clear）
+expected: 驗證成功，產出最終物件；運鏡（約 45 秒，可跳過）播放到約 40 秒時出口雙門自動開啟，跳過時雙門直接全開；走過出口即顯示「關卡完成」畫面（WBP_Stage1Clear）
 status: VERIFIED
 ```
 
-手把向下拉。出口不需要手動開門；走過 `BP_S1004.StageCompleteTA` 時觸發通關畫面（PIE，2026-12-25）。
+手把向下拉。運鏡的播放與跳過由 `BP_S9009.FilmComponent`（`AC_FilmComponent`）處理（PIE，2026-12-26）。出口不需要手動開門；走過 `BP_S1004.StageCompleteTA` 時觸發通關畫面（PIE，2026-12-25）。
 
 ## 4. 計算器解答
 
