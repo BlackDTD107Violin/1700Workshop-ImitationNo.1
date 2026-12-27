@@ -505,7 +505,7 @@ Timer = `None`。進入此步驟時解鎖 `S0005`。兩片玻片嵌入後被設�
 
 - 開門運鏡尚未製作，目前 `BP_S0005.DoorOpenFilm` 為空，只做黑幕轉場。填入運鏡資產後會改為播放運鏡，可跳過。`Film_GoalDoorOpen` 保留給運鏡使用，暫代期間不會呼叫。
 - 轉場開始時，`BP_TutorialManager.RemoveIMCfromFirstPerson` 會移除教學期間加入的 `IMC_Tutorial*`。
-- `BP_GameHintManager` 的提示計時不在此時啟動；玩家走進正式階段時才啟動，大門也在此時關上。
+- `BP_GameHintManager` 的提示計時不在此時啟動；玩家走進正式階段時才啟動，大門也在此時關上。提示組別的推進見 `checkpoints.md`。
 
 強制對應：`SLIDE_DOOR_A` → 左門、`SLIDE_DOOR_B` → 右門（開發人員確認）。錯放的情形見 `healthcheck.md` NEG-10。
 

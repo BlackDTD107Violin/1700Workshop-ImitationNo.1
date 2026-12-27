@@ -125,7 +125,7 @@
 |`R` 類的互動入口|共同父類別推測為 `BP_CoreITEM_READ`（`/Game/Project/Core/InteractOBJ/`），未逐一確認。互動：`BI_CoreOBJ_InspectInterface.EnterInspector`／`ExitInspector`|`ExitInspector` 依 `bCanBeStored` 決定是否隱藏；R0001～R0004 的 `bCanBeStored = false`，退出後仍留在場景|
 |再次互動同一份文件的預期行為|不重複解鎖、可再次閱讀|`Map_Add` 對同一個 Key 只會覆寫為 true，不會重複新增（DSL）|
 |閱讀介面（TUT-08、TUT-09，舊 TUT-05）顯示的內容|`WBP_READCollection` 會顯示 ReadManager 中已解鎖的 Data|DSL 相符：`ReadBlankEncapsulate` 以 `AvailableREADList` 的值決定各欄位的 `bIsUnlock`|
-|其他要個別登錄的物件| `BP_K1002`, `BP_R1001`~`BP_R1018`（場景未尋獲則省略）, `BP_S1005`, `BP_S1008`, `BP_S9003`|PIE 場景中實際存在的 R 類：`R1001`～`R1008`、`R1010`（沒有 `R1009`、`R1011`～`R1013`）；另有未登錄的 `BP_NoteBook`，見第 7 節|
+|其他要個別登錄的物件| `BP_K1002`, `BP_R1001`~`BP_R1018`（場景未尋獲則省略）, `BP_S1005`, `BP_S1008`, `BP_S9003`|PIE 場景中實際存在的 R 類：`R1001`～`R1013`（2026-12-27 更新；`R1014`～`R1018` 尚未擺入）。`R1009` 是 `BP_S9001` 的 Child Actor，位於計算器右側抽屜，初始 `bCanTake = false`，抽屜拉開到 `BP_S9001.CheckCanTakeItem` 的門檻（X ≥ 120）才能拿取，退出視角時重設；另有未登錄的 `BP_NoteBook`，見第 7 節|
 
 ## 7\. 待確認（2026-12-24 Claude 查證時發現）
 

@@ -1,0 +1,10 @@
+---,HintRows,TriggerItems,bCompletePrevious,Note
+ExtractorIgnited,"(""1"",""2"",""3"")",,True,第0組：點燃提取器燭台（BP_S9008）
+ExtractorManual,"(""4"",""5"",""6"")","(""R1011"")",False,第1組：取得提取器說明（BP_R1011）
+FirstExtract,"(""7"",""8"",""9"")",,True,第2組：首次提取玻片（BP_S9008）
+CalculatorManual,"(""10"",""11"",""12"")","(""R1009"")",False,第3組：取得計算器說明（BP_S9001 內的 BP_R1009）
+CoinCast,"(""13"",""14"",""15"")",,True,第4組：鎔鑄金幣與鑰匙（BP_S1006）
+CombineManual,"(""16"",""17"",""18"")","(""R1013"")",False,第5組：取得計算器合成說明（BP_R1013）
+LensCast,"(""19"",""20"",""21"")",,True,第6組：鎔鑄投影鏡片（BP_S1006）
+LensInstalled,"(""22"",""23"",""24"")",,True,第7組：安裝投影鏡片（BP_S9001）
+CertifyManual,"(""25"",""26"",""27"")","(""R1012"")",False,第8組：取得驗證器說明（BP_R1012）；全部完成後維持顯示本組

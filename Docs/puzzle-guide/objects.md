@@ -172,6 +172,8 @@ Widget 位於 `/Game/Project/Widget/`。四個介面皆由 `/Game/Project/Core/W
 
 `R` 類的互動流程：拿取 → 進入調查介面 `WBP_Inspector` → 退出後，`BP_READManager.StoreREAD Data` 把 `AvailableREADList`（`Map<Name, Bool>`）中對應的 Key 設為 true，該文件即可在 `WBP_READCollection` 閱讀；不進道具欄。`AvailableREADList` 的初始值受存檔影響，健檢以目前存檔狀態為基準（`binding-worksheet.md` 第 6 節）。
 
+`BP_R1009`、`BP_R1011`～`BP_R1013` 另會推進 H 鍵提示的組別，見 `checkpoints.md`；仍不是通關條件。
+
 ### 個別登錄
 
 規則以外、但想納入追加檢查的物件，每個一列。ID 格式為 `OPT_<名稱>`。

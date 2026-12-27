@@ -12,6 +12,7 @@
 |---|---|
 | 查物件、道具、玻片的 ID 與識別方式 | `objects.md` |
 | 查步驟、依賴關係、計算器解答、未決問題 | `steps.md` |
+| 查 Checkpoint 組別、H 鍵提示的推進與擴充方式 | `checkpoints.md` |
 | 執行 PIE 健檢、撰寫報告 | `healthcheck.md` |
 | 查閱正式階段 `completion` 的確認紀錄 | `completion-candidates.md` |
 
