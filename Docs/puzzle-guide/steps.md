@@ -115,7 +115,7 @@ completion:
   entry: SET_VAR
 expected: 讀條完成，CurrentStep 變為 2
 input_check: MANUAL
-input: WASD 移動、滑鼠轉視角、Shift 加速、Ctrl 蹲下
+input: WASD 移動、滑鼠轉視角、Shift 加速
 status: VERIFIED
 ```
 
@@ -292,7 +292,7 @@ completion:
   entry: CALL
 expected: 閱讀介面關閉後教學推進
 input_check: MANUAL
-input: R 或右鍵關閉；A／D 翻頁；滾輪捲動資訊
+input: R、右鍵或 Esc 關閉；A／D 或點擊 PagePrev／PageNext 翻頁（首頁、末頁不銜接）；滾輪捲動資訊
 status: VERIFIED
 ```
 
@@ -449,7 +449,7 @@ completion:
   entry: CALL
 expected: 道具介面開啟後教學推進
 input_check: MANUAL
-input: E 開啟道具介面
+input: E 開啟道具介面；Tab 切換分類；滾輪換頁（只有一頁時沒有反應）
 status: VERIFIED
 ```
 
@@ -471,7 +471,7 @@ completion:
   entry: CALL
 expected: 道具介面關閉後教學推進
 input_check: MANUAL
-input: E 或右鍵關閉；A／D 左右移動選取框；其他操作同調查介面
+input: E、右鍵或 Esc 關閉；A／D 或左鍵點擊選取（A／D 到頁尾會跨頁）；滾輪依游標位置換頁或縮放；其他操作同調查介面
 status: VERIFIED
 ```
 
