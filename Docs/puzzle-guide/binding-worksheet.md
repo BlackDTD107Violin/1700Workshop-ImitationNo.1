@@ -26,9 +26,9 @@
 |Struct 資產路徑|道具：`/Game/Project/Core/InteractOBJ/ST_ItemCollection`<br>玻片：`/Game/Project/Core/GlassCollection/ST_GlassData`|玻片不使用 `ST_ItemCollection`，另存於玻片專用陣列（DSL）|
 |Struct 的欄位清單|`ST_ItemCollection`：`TargetItemActor`（BP_CoreITEM 參照）、`SlotCode`（int）、`StaticMesh`、`InitOffset`（Transform）、`RenderCamOffset`（Vector）、`ItemType`（`E_OBJType`）、`ExtractData`（`ST_GlassValue`）、`PlaceSE`<br>`ST_GlassData`：`TargetGlassActor`、`SlotCode`（int）、`InheritLayer`（int）、`GlassValue`（Array of `ST_GlassValue`）、`TotemRenderCode`（Name）、`PreviewMat`<br>`ST_GlassValue`：`BaseTotem`（Texture2D）、`SplineTotem`（Class）、`Code_Rotate`、`Code_Expand`、`Code_Distance`、`Code_Scale`（int）|欄位順序依 `StoreITEM Data` 的 make 節點（DSL）；型別由 DSL 與 PIE 讀值推得|
 |用來識別道具的欄位|`TargetItemActor` → `BP_CoreOBJ.OBJSerialCode`（Name）|`TargetItemActor` 是 Actor 參照，所以也能直接取 BP Class。`OBJSerialCode` 為 BP 名稱去掉 `BP_`（PIE）|
-|道具欄存放位置|`BP_StudioManager`（`/Game/Project/Core/Studio/`）<br>`Data_ITEM`：Array of `ST_ItemCollection`<br>`Data_GLASSbase`：Array of `ST_GlassData`<br>`Data_GLASSunite`：Array of `ST_GlassData`|陣列固定長度 25，實際數量看 `Total_ITEM`／`Total_GLASSbase`／`Total_GLASSunite`，上限 25（`CheckStoreCount`）。PIE 初始值三者皆為 0|
-|加入道具欄的 BP＋Function|`BP_FirstPersonCharacter.ITEMDetach`（退出調查介面時）依 `ThisOBJtype` 分流：<br>道具 → `BP_StudioManager.StoreITEM Data(TargetITEM)`（僅限 `bCanBeStored = true`）<br>單片玻片 → `StoreGLASSbase Data(TargetGLASSbase)`<br>合成玻片 → `StoreGLASSunite Data(TargetGLASSunite)`|角色藍圖位於 `/Game/ProjectDefault/FirstPerson/Blueprints/`（DSL）|
-|從道具欄移除的 BP＋Function|`BP_StudioManager.ClearITEMdata()`、`ClearGLASSbasedata(bIsDiscard)`、`ClearGLASSunitedata(bIsDiscard)`<br>呼叫端：`BP_FirstPersonCharacter.callStudio_ClearData(Tag)`，Tag 0／1／2 對應上述三者|移除的格位取自 `BP_StudioManager.OnDragCode`（拖曳中的 SlotCode）；丟棄時改用 `FocusIndex`（DSL）|
+|道具欄存放位置|`BP_StudioManager`（`/Game/Project/Core/Studio/`）<br>`Data_ITEM`：Array of `ST_ItemCollection`<br>`Data_GLASSunite`：Array of `ST_GlassData`（單片與合成玻片共用，以 `ThisOBJtype` 區分）|陣列長度 25，實際數量看 `Total_ITEM`／`Total_GLASSunite`，上限各 21（`MaxStoreCount`，由 `CheckStoreCount` 判斷），每頁 7 格（`SlotsPerPage`）。PIE 初始值皆為 0（2026-12-29 更新）|
+|加入道具欄的 BP＋Function|`BP_FirstPersonCharacter.ITEMDetach`（退出調查介面時）依 `ThisOBJtype` 分流：<br>道具 → `BP_StudioManager.StoreITEM Data(TargetITEM)`（僅限 `bCanBeStored = true`）<br>單片玻片 → `StoreGLASSbase Data(TargetGLASSbase)`（只轉呼叫 `StoreGLASSunite Data`）<br>合成玻片 → `StoreGLASSunite Data(TargetGLASSunite)`|角色藍圖位於 `/Game/ProjectDefault/FirstPerson/Blueprints/`（DSL）|
+|從道具欄移除的 BP＋Function|`BP_StudioManager.ClearITEMdata()`、`ClearGLASSbasedata(bIsDiscard)`、`ClearGLASSunitedata(bIsDiscard)`<br>呼叫端：`BP_FirstPersonCharacter.callStudio_ClearData(Tag)`，Tag 0／1／2 對應上述三者。`ClearGLASSbasedata` 只轉呼叫 `ClearGLASSunitedata`|移除的格位取自 `BP_StudioManager.OnDragCode`（拖曳中的 SlotCode）；丟棄時改用 `FocusIndex` 加上目前頁的起始格。移除後，後面的道具向左遞補（DSL）|
 |閱讀介面的文件清單存放位置|`BP_READManager.AvailableREADList`：Map<Name, Bool>|Key 為 `OBJSerialCode`（例如 `R0001`）。開始時由 `BP_GameInstance.LoadAvailableREADCollection` 從存檔載入（DSL）|
 |加入閱讀介面的 BP＋Function|`BP_READManager.StoreREAD Data(TargetREAD: Name)`|由 `BP_FirstPersonCharacter.ITEMDetach` 傳入 `OBJSerialCode`；同時寫入 `BP_GameInstance.UpdateAvailableREADCollection`，並翻到該文件所在頁（DSL）|
 
@@ -65,9 +65,9 @@
 |池大小（實際數字）|40（開發人員確認，2026-12-25）。`AmountOfGlass = 40`，`GlassPool` 長度 40（專案已修改，2026-12-25 PIE 實測），見 Q-01|
 |區分**來源**的變數（隕石、煤炭、酒瓶、金幣、合成）|`BP_GLASSItem.ThisGlass.GlassValue[i].SplineTotem`（Class 參照）。單片玻片的 `GlassValue` 只有 1 筆，即提取物件的 `AC_ExtractComponent.ExtractData`（`BP_CoreTA_Glass_S9008Extract.Receive Extract Data and Create`）。合成玻片另看 `ThisOBJtype` 與 `OBJSerialCode`|
 |區分**圖形／調整後狀態**的變數|`ThisGlass.GlassValue[i]` 的 `Code_Rotate`、`Code_Expand`、`Code_Distance`、`Code_Scale`（int）。比對解答用 `ST_GlassMatchCode`（`Match_*`、`bAlreadyMatch`）|
-|判斷玻片目前**在哪裡**的變數（池中未使用／道具欄／機台槽位）|機台槽位：`BP_CoreITEM_GLASS.CurrentInsertedTA` 不是空值（槽位端為 `BP_CoreTA_Glass.REF_InsertedGLASS`）<br>道具欄：出現在 `BP_StudioManager.Data_GLASSbase`／`Data_GLASSunite` 的 `TargetGlassActor`<br>池中未使用：以上皆非，且 `ThisGlass.GlassValue` 為空。池中玻片的位置在 `BP_GlassManager` 位置 +X 10000（不建議用座標判斷）|
+|判斷玻片目前**在哪裡**的變數（池中未使用／道具欄／機台槽位）|機台槽位：`BP_CoreITEM_GLASS.CurrentInsertedTA` 不是空值（槽位端為 `BP_CoreTA_Glass.REF_InsertedGLASS`）<br>道具欄：出現在 `BP_StudioManager.Data_GLASSunite` 的 `TargetGlassActor`<br>池中未使用：以上皆非，且 `ThisGlass.GlassValue` 為空。池中玻片的位置在 `BP_GlassManager` 位置 +X 10000（不建議用座標判斷）|
 |合成玻片如何記錄由哪幾片組成|`BP_S9001.MixGlassMerge` 依序串接左槽、右槽玻片的 `GlassValue`，`InheritLayer = max(左, 右) + 1`，再交給 `BP_CoreTA_Glass_S9001MixOut.Receive Mix Data And Create`：從池中取一片新玻片，寫入 `ThisGlass`，`ThisOBJtype` 設為 `GLASSUNITE`（值 4，DSL 列舉名 `NewEnumerator8`），`OBJSerialCode` 依 `InheritLayer` 設為 `G_Unite1`／`2`／`3`。組成單片的 `GlassValue` 會串接在陣列中，每筆的 `SplineTotem` 即各組成片的來源|
-|「特殊管道丟棄」是指什麼操作|道具介面 `WBP_ItemCollection` 的 `Btn_GlassDiscard` → `BP_StudioManager.CallHUD_GlassDiscard` → `ClearGLASSbasedata(true)`／`ClearGLASSunitedata(true)`，只在玻片頁籤（`CurrentTag` 1、2）有效（DSL）|
+|「特殊管道丟棄」是指什麼操作|道具介面 `WBP_ItemCollection` 的 `Btn_GlassDiscard` → `BP_StudioManager.CallHUD_GlassDiscard` → `ClearGLASSunitedata(true)`，只在玻片頁籤（`CurrentTag` 1）有效（DSL）|
 
 各玻片在「來源」變數中的值（`GlassValue[*].SplineTotem`，資產皆位於 `/Game/Project/BluePrints/Spline/`；來源物件的 `ExtractData` 由 PIE 讀取）：
 
@@ -95,7 +95,7 @@
 |`SLIDE_DEVELOP`（`BP_K1004`）|如何產生：與 `COIN` 相同以 Child Actor 預先存在，或執行中生成？父物件為何？|與 `COIN` 相同，以 Child Actor 預先存在：父物件 `BP_S1006`，Component `Item_K1004_DoorProj_L`（PIE）|
 |`SLIDE_DOOR_A`、`SLIDE_DOOR_B`|大門如何判斷嵌入的是正確玻片（哪個 BP 的哪個變數或比對方式）|比對在嵌入前：`WBP_DragGlass.CheckGlassSideResult` 依槽位的 `BP_CoreTA_Glass.MatchCode`（`S0005DoorL`／`S0005DoorR`）比對玻片的 `OBJSerialCode`（`G0001`／`G0002`）。嵌入後由 `BP_S0005` 的 `bGlassLIsSet`、`bGlassRIsSet`（以及 `DoorLInsertedGlass`、`DoorRInsertedGlass`）判斷，兩者皆為 true 時，`Check Glass All Inserted` 會把兩片玻片設為 `bCanTake = false`、推進教學，並執行 `Film_GoalDoorOpen`。左右槽位為 Child Actor `BP_CoreTA_Glass_S0005GlassL`／`R`（DSL）|
 |同上|左右放錯時的行為：拒絕嵌入，還是可嵌入但不開門？玻片能否取回？|**拒絕嵌入**：`WBP_DragGlass.CheckGlassSideResult` 在 `S0005DoorL` 只接受 `OBJSerialCode == G0001`、`S0005DoorR` 只接受 `G0002`，否則設定錯誤碼 `800006`、開啟 NPC 對話（`BP_CoreHUD.OpenNPCdialogue`），並回傳 false；玻片不離開道具欄（DSL）|
-|同上|TUT-18（舊 TUT-13）嵌入後，玻片是否從道具欄移除？`G` 類規則是不消耗，請確認|**會移除**：嵌入成功時 `WBP_DragGlass.ClearAndRefreshGlassBase` 先呼叫槽位的 `RefreshInsertedGLASS`，再呼叫 `BP_FirstPersonCharacter.callStudio_ClearData(1)`，從 `Data_GLASSbase` 移除（合成玻片用 `ClearAndRefreshGlassUnite`／Tag 2）。一般槽位可以再拿回道具欄（`BP_GLASSItem.EnterInspector` → `PickOutGLASS`）；大門兩片都嵌入後被設為 `bCanTake = false`，無法取回（DSL）|
+|同上|TUT-18（舊 TUT-13）嵌入後，玻片是否從道具欄移除？`G` 類規則是不消耗，請確認|**會移除**：嵌入成功時 `WBP_DragGlass.ClearAndRefreshGlassUnite` 先呼叫槽位的 `RefreshInsertedGLASS`，再呼叫 `BP_FirstPersonCharacter.callStudio_ClearData(2)`，從 `Data_GLASSunite` 移除（單片與合成玻片相同）。一般槽位可以再拿回道具欄（`BP_GLASSItem.EnterInspector` → `PickOutGLASS`）；大門兩片都嵌入後被設為 `bCanTake = false`，無法取回（DSL）|
 
 ## 4\. 部位 → Component
 

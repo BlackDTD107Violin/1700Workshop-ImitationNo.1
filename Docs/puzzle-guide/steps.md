@@ -424,7 +424,7 @@ completion:
   function: UpdatePickItemProgress（由 BP_R0004、BP_G0001、BP_G0002 呼叫）
   condition: 拿取 [G0001, G0002, R0004] 全部 → ManualTimer >= 1.0
   entry: CALL
-expected: 文件加入閱讀介面，兩片玻片進入道具欄（Data_GLASSbase）
+expected: 文件加入閱讀介面，兩片玻片進入道具欄（Data_GLASSunite）
 produces: [DOC_BOOKSHELF, SLIDE_DOOR_A, SLIDE_DOOR_B]
 input_check: MANUAL
 input: 左鍵長壓拖曳拉出托盤；左鍵拿取
@@ -471,7 +471,7 @@ completion:
   entry: CALL
 expected: 道具介面關閉後教學推進
 input_check: MANUAL
-input: E 或右鍵關閉；W／S 移動檢視欄；其他操作同調查介面
+input: E 或右鍵關閉；A／D 左右移動選取框；其他操作同調查介面
 status: VERIFIED
 ```
 
@@ -658,7 +658,7 @@ uses: [METEORITE]
 completion:
   blueprint: /Game/Project/BluePrints/InteractOBJ/BP_S9008
   function: Check Extract Request
-  condition: Data_GLASSbase 含 SplineTotem = BP_Sp1001_Fire 的玻片
+  condition: Data_GLASSunite 含 SplineTotem = BP_Sp1001_Fire 的單片玻片（ThisOBJtype 為 GLASSBASE）
   entry: INTERACT
 expected: 取得隕石玻片（三角）
 produces: [SLIDE_METEORITE]
@@ -680,7 +680,7 @@ uses: [COAL]
 completion:
   blueprint: /Game/Project/BluePrints/InteractOBJ/BP_S9008
   function: Check Extract Request
-  condition: Data_GLASSbase 含 SplineTotem = BP_Sp1003_Fuel 的玻片
+  condition: Data_GLASSunite 含 SplineTotem = BP_Sp1003_Fuel 的單片玻片（ThisOBJtype 為 GLASSBASE）
   entry: INTERACT
 expected: 取得煤炭玻片（飛鏢）
 produces: [SLIDE_COAL]
@@ -700,7 +700,7 @@ uses: [WINE_BOTTLE]
 completion:
   blueprint: /Game/Project/BluePrints/InteractOBJ/BP_S9008
   function: Check Extract Request
-  condition: Data_GLASSbase 含 SplineTotem = BP_Sp1002_Catalyst 的玻片
+  condition: Data_GLASSunite 含 SplineTotem = BP_Sp1002_Catalyst 的單片玻片（ThisOBJtype 為 GLASSBASE）
   entry: INTERACT
 expected: 取得酒瓶玻片（五圈）
 produces: [SLIDE_WINE]
@@ -819,7 +819,7 @@ uses: [COIN]
 completion:
   blueprint: /Game/Project/BluePrints/InteractOBJ/BP_S9008
   function: Check Extract Request
-  condition: Data_GLASSbase 含 SplineTotem = BP_Sp1004_Sun 的玻片
+  condition: Data_GLASSunite 含 SplineTotem = BP_Sp1004_Sun 的單片玻片（ThisOBJtype 為 GLASSBASE）
   entry: INTERACT
 expected: 取得金幣玻片（小圓）
 produces: [SLIDE_COIN]
@@ -942,7 +942,7 @@ action: [PICKUP]
 completion:
   blueprint: /Game/Project/BluePrints/InteractOBJ/BP_S1006
   function: PickOutGLASS（由 CoinNotch 執行）
-  condition: CoinNotch.REF_InsertedGLASS 為空，且 Data_GLASSbase 含 SplineTotem = BP_Sp1001_Fire 的玻片
+  condition: CoinNotch.REF_InsertedGLASS 為空，且 Data_GLASSunite 含 SplineTotem = BP_Sp1001_Fire 的單片玻片（ThisOBJtype 為 GLASSBASE）
   entry: INTERACT
 expected: 金幣凹槽清空，隕石玻片回到道具欄
 produces: [SLIDE_METEORITE]

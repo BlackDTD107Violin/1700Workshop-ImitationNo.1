@@ -49,7 +49,7 @@ Widget 位於 `/Game/Project/Widget/`。四個介面皆由 `/Game/Project/Core/W
 | `UI_TUTORIAL` | 教學提示面板 | UNIQUE | `WBP_Tutorial` | 畫面左上，部分提示帶有圓形讀條；進度變數為 `WBP_Tutorial.AutoTimer`（自動）／`ManualTimer`（按鍵），上限 `StepTimeLimit = 8.0` |
 | `UI_INSPECT` | 道具調查介面 | UNIQUE | `WBP_Inspector` | `R` 類拿取後先進入此介面 |
 | `UI_READING` | 閱讀介面 | UNIQUE | `WBP_READCollection` | `R` 類文件自調查介面退出後解鎖到此 |
-| `UI_INVENTORY` | 道具介面／道具欄 | UNIQUE | `WBP_ItemCollection` | 道具欄資料存於 `BP_StudioManager` 的 `Data_ITEM`（`ST_ItemCollection`）、`Data_GLASSbase`、`Data_GLASSunite`（`ST_GlassData`），各 25 格 |
+| `UI_INVENTORY` | 道具介面／道具欄 | UNIQUE | `WBP_ItemCollection` | 道具欄資料存於 `BP_StudioManager` 的 `Data_ITEM`（`ST_ItemCollection`）、`Data_GLASSunite`（`ST_GlassData`，單片與合成玻片共用），上限各 21，每頁 7 格；畫面下方的道具欄為 `WBP_ItemList_New` |
 
 ## 3. 正式階段：道具
 
@@ -81,7 +81,7 @@ Widget 位於 `/Game/Project/Widget/`。四個介面皆由 `/Game/Project/Core/W
 - 來源：`ThisGlass.GlassValue[i].SplineTotem`（隕石 = `BP_Sp1001_Fire`、酒瓶 = `BP_Sp1002_Catalyst`、煤炭 = `BP_Sp1003_Fuel`、金幣 = `BP_Sp1004_Sun`）
 - 單片或合成：`ThisOBJtype`（`GLASSBASE` = 3、`GLASSUNITE` = 4）、`ThisGlass.InheritLayer`、`OBJSerialCode`（`G_Base`、`G_Unite1`、`G_Unite2`）
 - 調整狀態：`Code_Distance`、`Code_Rotate`、`Code_Expand`、`Code_Scale`
-- 位置：`CurrentInsertedTA`（所在槽位），或道具欄 `Data_GLASSbase`／`Data_GLASSunite`
+- 位置：`CurrentInsertedTA`（所在槽位），或道具欄 `Data_GLASSunite`（單片與合成玻片共用）
 
 `SLIDE_COAL_COIN`、`SLIDE_PAIR_1`、`SLIDE_PAIR_2` 的 `OBJSerialCode` 都是 `G_Unite1`，只能以 `SplineTotem` 組合區分。
 

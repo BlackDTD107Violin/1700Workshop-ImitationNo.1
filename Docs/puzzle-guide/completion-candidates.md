@@ -5,7 +5,7 @@
 供開發人員確認 MAIN-01～32 的完成判定。**確認後才寫入 `steps.md`**，並把該步驟的 `status` 改為 `VERIFIED`。
 
 * 依據：藍圖節點圖（DSL）與 PIE 實測，2026-12-25。
-* 道具欄 = `BP_StudioManager`：道具在 `Data_ITEM`，單片玻片在 `Data_GLASSbase`，合成玻片在 `Data_GLASSunite`。
+* 道具欄 = `BP_StudioManager`：道具在 `Data_ITEM`，單片與合成玻片都在 `Data_GLASSunite`，以 `ThisOBJtype` 區分（單片 `GLASSBASE`、合成 `GLASSUNITE`）。
 * 藍圖未註明路徑者，皆位於 `/Game/Project/BluePrints/InteractOBJ/`。
 * 「確認」欄請填 ✅、❌ 或修改意見。
 
@@ -35,7 +35,7 @@
 |步驟|判定入口|完成條件|把握|確認|
 |-|-|-|-|-|
 |MAIN-06|`InteractiveUnlocked`|`bCandleIsSet = true`，且 `K1001` 已移除|高|✅|
-|MAIN-07|`Check Extract Request`|`Data_GLASSbase` 含 `SplineTotem = BP_Sp1001_Fire` 的玻片|高|✅|
+|MAIN-07|`Check Extract Request`|`Data_GLASSunite` 含 `SplineTotem = BP_Sp1001_Fire` 的單片玻片|高|✅|
 |MAIN-08|同上|同上，`BP_Sp1003_Fuel`|高|✅|
 |MAIN-09|同上|同上，`BP_Sp1002_Catalyst`|高|✅|
 |MAIN-15|同上|同上，`BP_Sp1004_Sun`|高|✅|
@@ -75,7 +75,7 @@
 |MAIN-13|`CheckState-Button Coin ` → `FusionDoorUnlock(true)`|`DoorProgress >= 1`，且 `Data_ITEM` 含 `E1004`、`K1003`|高|✅|
 |MAIN-19|`InteractiveUnlocked` → `AmpouleStartPour`|`DoorProgress = 1` 時 `bLiquidIsSet = true`，且 `K1006` 已移除|高|✅|
 |MAIN-20|`Fusion Start Check Match Code(false)`|`bProjSideGlassIsSet = true` 且 `bGlassCodeIsMatch = true`|高|✅|
-|MAIN-21|`CoinNotch` 的 `PickOutGLASS`|`CoinNotch.REF_InsertedGLASS` 為空，且 `Data_GLASSbase` 含 `BP_Sp1001_Fire`|高|✅|
+|MAIN-21|`CoinNotch` 的 `PickOutGLASS`|`CoinNotch.REF_InsertedGLASS` 為空，且 `Data_GLASSunite` 含 `BP_Sp1001_Fire` 的單片玻片|高|✅|
 |MAIN-22|`CheckState-Button Proj` → `FusionDoorUnlock(false)`|`DoorProgress = 2`，且 `Data_ITEM` 含 `K1004`|高|✅|
 
 `bGlassCodeIsMatch` 兩側共用，只代表目前視角那一側的結果，所以 MAIN-12、20 要在該側的視角內讀取。
