@@ -1,14 +1,14 @@
 # 存檔與文件收集
 
 規格來源：「存檔與閱讀系統設計規格」v1.0（2026-12-30）與開發人員後續決定。
-目前完成 3a（存檔資料、文件收集、設定存檔）與 3b（主選單、關卡選擇、重玩），2026-12-31 PIE 查證。`Map_Stage1` 關卡內還原（3c）尚未實作，因此「繼續遊戲」目前從該關開頭開始。
+目前完成 3a（存檔資料、文件收集、設定存檔）、3b（主選單、關卡選擇、重玩）與 3c（`Map_Stage1` 關卡內還原），2026-12-31 PIE 查證。
 
 ## 1. 存檔檔案
 
 | 資料 | 類別／檔名 | 內容 | 重置條件 |
 |---|---|---|---|
 | 永久檔案 | `BP_READDataSaving` | `AllREADStateMap`（實際收集過的文件）、`ClearedStages`（曾通關的關卡） | 不重置 |
-| 周目進度 | `BP_RunDataSaving` | `bInProgress`、`CurrentStage`、`SaveVersion`；關卡內狀態於 3c 加入 | 按「新遊戲」並確認後 |
+| 周目進度 | `BP_RunDataSaving` | `bInProgress`、`CurrentStage`、`SaveVersion`，以及分類 Stage 的關卡內狀態（見第 6 節） | 按「新遊戲」並確認後 |
 | 設定 | 類別 `BP_SettingDataSaving_Custom`，檔名 `BP_DataSaving_Custom` | 音量、畫面、操作、語言 | 不重置 |
 
 檔案不存在或損壞時會建立預設內容。`SaveVersion` 與 `BP_GameInstance.RunSaveVersion` 不同時，視為沒有進度，永久檔案不受影響。
@@ -54,8 +54,37 @@
 | `ChapterREAD_1`～`5` | 已通關才顯示「已收集／總數」 |
 | 通關後 | 主線：序章進入 `Map_Stage1`，`Map_Stage1` 回主選單。重玩：一律回主選單 |
 | `WBP_Inspector.READCheck` | 拿起 `R` 類時，若先前已收錄就顯示 |
-| `WBP_PauseGame.Text_QuitNote` | `bStageProgressSaved` 為 false 時顯示「※本關進度不會保留」。3c 完成前一律為 false |
+| `WBP_PauseGame.Text_QuitNote` | `bStageProgressSaved` 為 false 時顯示「※本關進度不會保留」。進入關卡時為 false，通過 `BP_S0005` 並完成第一次存檔後為 true |
 
-## 6. 測試時重置
+## 6. `Map_Stage1` 關卡內還原
+
+由放在關卡中的 `BP_StageSaveManager` 負責，各機台藍圖不含存檔邏輯。
+
+- **開始存檔**：通過 `BP_S0005`（`TUT-18`）之後。在此之前離開，「繼續遊戲」從關卡開頭開始。
+- **存檔時機**：每 0.25 秒比對一次狀態，有變化才寫檔。檢視物件、拖曳中不寫檔，維持上一次的狀態。
+- **還原**：按「繼續遊戲」時，玩家出現在 `ContinueSpawn`，跳過教學，`BP_S0005` 維持關閉。
+- **清空**：重新開始、進入下一關、新遊戲。重玩時不讀也不寫。
+
+| 對象 | 記錄內容 |
+|---|---|
+| 道具欄 | 道具順序；玻片順序與數值；已取走的 `E`、`K` 類 |
+| `BP_S9008` | 燭台、平台上的道具、是否提取過、輸出槽玻片 |
+| `BP_S9001` | `BP_K1004` 是否裝上；左、右、輸出、計算器槽的玻片（計算器記調整後的數值） |
+| `BP_S1006` | 鎔鑄進度、`BP_K1005`／`BP_K1006` 是否放入、兩側玻片 |
+| `BP_S1007`、`BP_S1003` | 是否解鎖、道具是否已取走 |
+| `BP_S9009` | 槽內玻片、是否完成認證 |
+| H 提示 | `CompletedCheckPoints` |
+
+`BP_S9008`、`BP_S9001` 的輸出槽有玻片時，滑台與拉柄還原為產出後的位置，取走玻片後才歸位。
+
+鎔鑄動畫途中離開，視為該次鎔鑄已完成。`R` 類讀完後仍留在場景，不需還原。
+
+### 新增機台或槽位
+
+在 `BP_StageSaveManager` 的 `CaptureMachines` 加入擷取，並在 `RestoreStage` 加入還原。新的狀態也要寫入 `Signature`（使用 `AddFlag`、`CaptureSlotGlass` 會自動寫入），否則變化不會觸發存檔。
+
+## 7. 測試時重置
 
 關閉 PIE 後，刪除 `Saved/SaveGames` 中對應的 `.sav`。只刪 `BP_READDataSaving.sav` 會清空文件與通關紀錄，不影響設定。
+
+要測試關卡內還原，請從 `Map_MainMenu` 開始 PIE。直接以 `Map_Stage1` 開始 PIE 等同重新開始，會清除該關的關卡內進度。
