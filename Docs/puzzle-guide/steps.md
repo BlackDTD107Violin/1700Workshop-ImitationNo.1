@@ -1187,7 +1187,7 @@ expected: 驗證成功，產出最終物件；運鏡（約 45 秒，可跳過）
 status: VERIFIED
 ```
 
-手把向下拉。運鏡的播放與跳過由 `BP_S9009.FilmComponent`（`AC_FilmComponent`）處理（PIE，2026-12-26）。出口不需要手動開門；走過 `BP_S1004.StageCompleteTA` 時觸發通關畫面（PIE，2026-12-25）。
+手把向下拉。運鏡的播放與跳過由 `BP_S9009.FilmComponent`（`AC_FilmComponent`）處理（PIE，2026-12-26）。出口不需要手動開門；走過 `BP_S1004.StageCompleteTA` 時觸發通關畫面（PIE，2026-12-25）。運鏡結束或跳過後會自動退出 Zoom In，與 `BP_S0005` 相同（PIE，2027-01-01）。
 
 ## 4. 計算器解答
 
