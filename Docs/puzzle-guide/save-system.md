@@ -1,7 +1,7 @@
 # 存檔與文件收集
 
 規格來源：「存檔與閱讀系統設計規格」v1.0（2026-12-30）與開發人員後續決定。
-目前完成 3a（存檔資料、文件收集、設定存檔，2026-12-31 PIE 查證）。主選單與重玩（3b）、`Map_Stage1` 關卡內還原（3c）尚未實作。
+目前完成 3a（存檔資料、文件收集、設定存檔）與 3b（主選單、關卡選擇、重玩），2026-12-31 PIE 查證。`Map_Stage1` 關卡內還原（3c）尚未實作，因此「繼續遊戲」目前從該關開頭開始。
 
 ## 1. 存檔檔案
 
@@ -27,16 +27,35 @@
 
 ## 4. `BP_GameInstance` 的函式（分類 SaveData）
 
-| 函式 | 用途 | 接線狀態 |
+| 函式 | 用途 | 呼叫處 |
 |---|---|---|
-| `LoadRunData`、`SaveRunData` | 讀寫周目進度；重玩中或沒有進行中的周目時不寫入 | 讀取已接在遊戲啟動時 |
-| `StartNewRun`、`HasActiveRun` | 開始新周目、判斷能否繼續 | 3b |
-| `EnterStage`、`CompleteStage`、`IsStageCleared` | 更新目前關卡、記錄通關 | 3b |
-| `GetREADCount(Stage)`、`IsREADCollected(Code)` | 收集數、是否已收錄 | 3b |
-| `GetCurrentStageIndex` | 由關卡名稱取得編號 | `BP_READManager` 使用中 |
+| `LoadRunData`、`SaveRunData` | 讀寫周目進度；重玩中或沒有進行中的周目時不寫入 | 遊戲啟動、其他存檔函式 |
+| `StartNewRun` | 開始新周目，立即覆蓋舊進度 | `WBP_MainMenu.PrepareNewGame` |
+| `HasActiveRun`、`CanContinue` | 有進行中的周目；且目前關卡的地圖已在 `StageLevels` 中 | `WBP_MainMenu` |
+| `CompleteStage(Stage)` | 記錄通關，主線同時移到下一關（內部呼叫 `EnterStage`） | `BP_CoreHUDStage0`、`BP_StageManager` 的 `MarkStageCleared` |
+| `HasClearedStage`、`IsStageCleared` | 是否有通關紀錄 | `WBP_MainMenu` |
+| `GetREADCount(Stage)`、`IsREADCollected(Code)` | 收集數、是否已收錄 | `WBP_MainMenu`、`WBP_Inspector.UpdateREADCheck` |
+| `GetStageLevel`、`GetLevelAfterClear`、`OpenStageLevel` | 取得並開啟關卡地圖 | `WBP_MainMenu`、`BP_CoreHUDStage0` |
+| `GetCurrentStageIndex` | 由關卡名稱取得編號 | `BP_READManager`、`MarkStageCleared` |
 
-`bIsReplay` 為 true 時（關卡選擇重玩），文件與通關紀錄照常寫入永久檔案，周目進度不變。
+`bIsReplay` 為 true 時（關卡選擇重玩），文件與通關紀錄照常寫入永久檔案，周目進度不變。回到主選單時重設為 false。
 
-## 5. 測試時重置
+### 新增關卡
+
+地圖依 `Map_Stage<編號>` 命名，並依編號順序加入 `BP_GameInstance.StageLevels`。在加入之前，通關前一關後「繼續遊戲」維持停用。另外，`WBP_Stage1Clear` 目前固定回主選單，要直接銜接 `Map_Stage2` 時需再修改。
+
+## 5. 主選單與介面規則
+
+| 位置 | 規則 |
+|---|---|
+| `Button_Continue` | `CanContinue` 為 false 時停用 |
+| `Button_NewGame` | 有進行中的周目時先顯示 `Page_NewGameConfirm`，否則直接開始 |
+| `Button_Chapter`、`Button_ChapterBtn_0`～`5` | 有通關紀錄才能選；選擇後進入重玩 |
+| `ChapterREAD_1`～`5` | 已通關才顯示「已收集／總數」 |
+| 通關後 | 主線：序章進入 `Map_Stage1`，`Map_Stage1` 回主選單。重玩：一律回主選單 |
+| `WBP_Inspector.READCheck` | 拿起 `R` 類時，若先前已收錄就顯示 |
+| `WBP_PauseGame.Text_QuitNote` | `bStageProgressSaved` 為 false 時顯示「※本關進度不會保留」。3c 完成前一律為 false |
+
+## 6. 測試時重置
 
 關閉 PIE 後，刪除 `Saved/SaveGames` 中對應的 `.sav`。只刪 `BP_READDataSaving.sav` 會清空文件與通關紀錄，不影響設定。
