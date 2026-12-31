@@ -170,7 +170,7 @@ Widget 位於 `/Game/Project/Widget/`。四個介面皆由 `/Game/Project/Core/W
 |---|---|---|
 | 未登錄的 `R` 類 | `Map_Stage1` 中，BP Class 前綴為 `R`、且不是本表第 1 節 `DOC_*` 的實例。正式階段的文件編號為 `R1001`～`R1018`；部分物件尚未擺入場景，場景中未尋獲的就省略 | 以 BP Class 名稱指稱（例如 `BP_R1012`），不另編 ID |
 
-`R` 類的互動流程：拿取 → 進入調查介面 `WBP_Inspector` → 退出後，`BP_READManager.StoreREAD Data` 把 `AvailableREADList`（`Map<Name, Bool>`）中對應的 Key 設為 true，該文件即可在 `WBP_READCollection` 閱讀；不進道具欄。`AvailableREADList` 的初始值受存檔影響，健檢以目前存檔狀態為基準（`binding-worksheet.md` 第 6 節）。
+`R` 類的互動流程：拿取 → 進入調查介面 `WBP_Inspector` → 退出後，`BP_READManager.StoreREAD Data` 把 `AvailableREADList`（`Map<Name, Bool>`）中對應的 Key 設為 true，該文件即可在 `WBP_READCollection` 閱讀；不進道具欄。`AvailableREADList` 的初始值受存檔影響，健檢以目前存檔狀態為基準；收集規則見 `save-system.md`。
 
 `BP_R1009`、`BP_R1011`～`BP_R1013` 另會推進 H 鍵提示的組別，見 `checkpoints.md`；仍不是通關條件。
 

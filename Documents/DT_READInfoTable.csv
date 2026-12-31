@@ -1,5 +1,5 @@
 ,READCode,READItemName,Chapter,DefaultUnlock,Page,Side,FillBlank,Name_zh-TW,Name_en,Name_ja,Content_zh-TW,Content_en,Content_ja
-1,R1011,提取器提示,1,TRUE,1,Left,1,提取器提示紀錄,Extractor Hint Record,抽出装置のヒント,"I. 點火
+1,R1011,提取器提示,1,FALSE,1,Left,1,提取器提示紀錄,Extractor Hint Record,抽出装置のヒント,"I. 點火
 II. 放入欲提取物品
 III. 壓下拉桿
 IV. 拿取玻片","I. Ingnite
@@ -9,7 +9,7 @@ IV. Retrieve the slide","I. 点火
 II. 抽出対象の物体を置く
 III. レバーを押し下げる
 IV. スライドを取り出す"
-2,R1013,計算器提示- 合成,1,TRUE,1,Right,1,計算器提示- 合成紀錄,Calculator Hint- Combine Record,計算機のヒント- 合成,"I. 拉
+2,R1013,計算器提示- 合成,1,FALSE,1,Right,1,計算器提示- 合成紀錄,Calculator Hint- Combine Record,計算機のヒント- 合成,"I. 拉
 II. 在兩個抽屜都放入合成用的玻片
 III. 壓下拉桿
 IV. 拿取
@@ -29,7 +29,7 @@ IV. 取り出す
 4,S9004,計算器提示 - 旋轉,1,TRUE,2,Left,2,計算器提示紀錄 - 旋轉,Calculator Hint Record - Rotate,計算機のヒント - 回転,金星昭示著日月輪轉，與翡流金的結合強化了這一點,"Venus heralds the turning of sun and moon, and through Verdant Aurum, that turning is made evermore.",金星は日と月の巡りを象徴しており、ヴァーダント・オーラムとの結合によりその力がさらに強化された。
 5,S9005,計算器提示 - 展開,1,TRUE,2,Right,1,計算器提示紀錄 - 展開,Calculator Hint Record - Expand,計算機のヒント - 展開,我總認為木星象徵著環繞中心的複製與擴張，結果也不出所料,I have long believed Jupiter to embody replication and expansion around a central force — and the results were as expected.,私は常に、木星は中心を囲む複製と拡張を象徴していると考えていたが、やはりその通りだった。
 6,S9006,計算器提示 - 縮放,1,TRUE,2,Right,2,計算器提示紀錄 - 縮放,Calculator Hint Record - Scale,計算機のヒント - 拡大／縮小,誰也沒想到土星環中有環的意象，竟是是縮放自如的密碼,"The secret of Saturn’s halo, a ring within rings, proved to be a cipher for endless scale.",誰も予想していなかったが、土星の輪には「輪」という概念そのものが隠されており、それは自在にスケーリングできるコードだったのだ。
-7,R1012,驗證器提示,1,TRUE,3,Left,1,驗證器提示紀錄,Certify Hint Record,認証ヒント,"我盼望著永不熄滅的火焰成為旁觀者，照看著歷史與未來
+7,R1012,驗證器提示,1,FALSE,3,Left,1,驗證器提示紀錄,Certify Hint Record,認証ヒント,"我盼望著永不熄滅的火焰成為旁觀者，照看著歷史與未來
 
 插入最終玻片，然後壓下拉桿
 我們會找到引領前方的路","Let the undying fire stand as witness — to time bygone, and time unborn.
